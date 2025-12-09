@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPCK Jewelry - Modern & Elegant</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Animasi Halus */
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 selection:bg-amber-100 overflow-x-hidden">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div onclick="switchPage('home')" class="flex-shrink-0 cursor-pointer flex items-center gap-2 group">
+                    <div class="w-8 h-8 bg-black text-white flex items-center justify-center font-serif text-lg font-bold rounded-sm group-hover:bg-amber-600 transition-colors">D</div>
+                    <span class="font-serif text-xl tracking-widest font-bold">DPCK JEWELRY</span>
+                </div>
+
+                <div class="hidden md:flex space-x-12 items-center">
+                    <button onclick="switchPage('home')" id="nav-home" class="nav-link text-sm uppercase tracking-widest hover:text-amber-600 transition-colors font-bold text-black">Beranda</button>
+                    <button onclick="switchPage('catalog')" id="nav-catalog" class="nav-link text-sm uppercase tracking-widest hover:text-amber-600 transition-colors text-neutral-500">Katalog</button>
+                    <button onclick="switchPage('contact')" id="nav-contact" class="nav-link text-sm uppercase tracking-widest hover:text-amber-600 transition-colors text-neutral-500">Lokasi</button>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <div class="relative cursor-pointer hover:text-amber-600 transition-colors" onclick="toggleCart()">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-amber-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center hidden">0</span>
+                    </div>
+                    <div class="md:hidden">
+                        <button onclick="toggleMobileMenu()">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-neutral-100 absolute w-full px-4 py-6 space-y-4 shadow-lg">
+            <button onclick="switchPage('home'); toggleMobileMenu()" class="block w-full text-left text-sm uppercase tracking-widest py-2 border-b border-neutral-50">Beranda</button>
+            <button onclick="switchPage('catalog'); toggleMobileMenu()" class="block w-full text-left text-sm uppercase tracking-widest py-2 border-b border-neutral-50">Katalog</button>
+            <button onclick="switchPage('contact'); toggleMobileMenu()" class="block w-full text-left text-sm uppercase tracking-widest py-2">Lokasi Store</button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div id="page-home" class="page-section">
+            <section class="relative h-[85vh] w-full bg-neutral-900 overflow-hidden flex items-center justify-center">
+                <div class="absolute inset-0 opacity-60">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=2070&auto=format&fit=crop" alt="Jewelry Background" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+                    <p class="text-amber-300 uppercase tracking-[0.3em] text-xs md:text-sm mb-6 fade-in">Koleksi Eksklusif</p>
+                    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-8 leading-tight fade-in delay-100">
+                        Elegansi <br/><span class="italic font-light">Abadi.</span>
+                    </h1>
+                    <p class="text-neutral-300 max-w-lg mx-auto mb-10 text-sm md:text-base leading-relaxed fade-in delay-200">
+                        Temukan keindahan dalam setiap detail. Kalung premium yang dirancang untuk menyempurnakan penampilan Anda di setiap momen berharga.
+                    </p>
+                    <button onclick="switchPage('catalog')" class="bg-white text-black px-8 py-4 uppercase tracking-widest text-xs font-bold hover:bg-amber-500 hover:text-white transition-all duration-300 fade-in delay-300">
+                        Lihat Koleksi
+                    </button>
+                </div>
+            </section>
+
+            <section class="py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                        <div>
+                            <h2 class="font-serif text-3xl md:text-4xl text-neutral-900 mb-4">Pilihan Kurator</h2>
+                            <p class="text-neutral-500 text-sm max-w-md leading-relaxed">
+                                Setiap potongan menceritakan sebuah kisah. Berikut adalah beberapa karya favorit kami yang paling diminati.
+                            </p>
+                        </div>
+                        <button onclick="switchPage('catalog')" class="group flex items-center gap-2 text-sm uppercase tracking-widest font-bold mt-6 md:mt-0 hover:text-amber-600 transition-colors">
+                            Lihat Semua <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div onclick="switchPage('catalog')" class="group cursor-pointer">
+                            <div class="relative aspect-[4/5] overflow-hidden bg-neutral-100 mb-6">
+                                <img src="https://images.unsplash.com/photo-1599643478518-17488fbbcd75?q=80&w=1887&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <h3 class="font-serif text-xl mb-1 group-hover:text-amber-600 transition-colors">Golden Chain Series</h3>
+                            <p class="text-sm text-neutral-500">Koleksi Rantai Mewah</p>
+                        </div>
+                        <div onclick="switchPage('catalog')" class="group cursor-pointer md:mt-12">
+                            <div class="relative aspect-[4/5] overflow-hidden bg-neutral-100 mb-6">
+                                <img src="https://images.unsplash.com/photo-1601121141461-9d660d601825?q=80&w=1909&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <h3 class="font-serif text-xl mb-1 group-hover:text-amber-600 transition-colors">Liontin Kunci Mewah</h3>
+                            <p class="text-sm text-neutral-500">Best Seller</p>
+                        </div>
+                        <div onclick="switchPage('catalog')" class="group cursor-pointer">
+                            <div class="relative aspect-[4/5] overflow-hidden bg-neutral-100 mb-6">
+                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <h3 class="font-serif text-xl mb-1 group-hover:text-amber-600 transition-colors">Kalung Nama Custom</h3>
+                            <p class="text-sm text-neutral-500">Personalisasi Gaya</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-catalog" class="page-section hidden">
+            <div class="pt-10 pb-24 min-h-screen bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16 fade-in">
+                        <p class="text-amber-600 uppercase tracking-widest text-xs font-bold mb-3">Shop Online</p>
+                        <h2 class="font-serif text-4xl md:text-5xl mb-6">Katalog Produk</h2>
+                        <div class="w-16 h-1 bg-black mx-auto"></div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4 fade-in delay-100">
+                        <div class="relative w-full md:w-80">
+                            <input type="text" id="search-input" placeholder="Cari model atau kode..." class="w-full pl-10 pr-4 py-2 border-b border-neutral-300 focus:border-black outline-none bg-transparent text-sm placeholder:text-neutral-400">
+                            <i data-lucide="search" class="absolute left-0 top-2.5 w-4 h-4 text-neutral-400"></i>
+                        </div>
+                        <div class="text-sm text-neutral-500" id="product-count">Menampilkan 0 Model</div>
+                    </div>
+
+                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-16 gap-x-8 fade-in delay-200">
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-contact" class="page-section hidden">
+            <div class="bg-white min-h-screen">
+                <div class="bg-neutral-900 text-white py-24 text-center px-4">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-4 fade-in">Kunjungi Kami</h2>
+                    <p class="text-neutral-400 max-w-lg mx-auto leading-relaxed fade-in delay-100">
+                        Rasakan pengalaman langsung mencoba koleksi perhiasan kami di butik offline.
+                    </p>
+                </div>
+          
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 mb-24 relative z-10 fade-in delay-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 shadow-xl border border-neutral-100 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-neutral-100 rounded-full flex items-center justify-center mb-6 text-neutral-800"><i data-lucide="map-pin" class="w-6 h-6"></i></div>
+                            <h3 class="font-serif text-xl mb-4">Alamat Store</h3>
+                            <p class="text-neutral-600 text-sm leading-relaxed">Grand Indonesia, West Mall<br/>Lantai 2, Unit 24A<br/>Jl. M.H. Thamrin No.1, Jakarta Pusat</p>
+                        </div>
+                        <div class="bg-white p-8 shadow-xl border border-neutral-100 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-neutral-100 rounded-full flex items-center justify-center mb-6 text-neutral-800"><i data-lucide="star" class="w-6 h-6"></i></div>
+                            <h3 class="font-serif text-xl mb-4">Jam Operasional</h3>
+                            <p class="text-neutral-600 text-sm leading-relaxed">Senin - Jumat: 10:00 - 21:00<br/>Sabtu - Minggu: 10:00 - 22:00</p>
+                        </div>
+                        <div class="bg-white p-8 shadow-xl border border-neutral-100 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-neutral-100 rounded-full flex items-center justify-center mb-6 text-neutral-800"><i data-lucide="mail" class="w-6 h-6"></i></div>
+                            <h3 class="font-serif text-xl mb-4">Layanan Pelanggan</h3>
+                            <p class="text-neutral-600 text-sm leading-relaxed">WhatsApp: +62 812 3456 7890<br/>Email: order@dpckjewelry.com</p>
+                        </div>
+                    </div>
+                </div>
+          
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 fade-in delay-300">
+                    <div class="w-full h-96 bg-neutral-100 relative grayscale hover:grayscale-0 transition-all duration-500 overflow-hidden">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.487846513364!2d106.81971707418228!3d-6.199185993788506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f41f2c6932ad%3A0x263309252c502573!2sGrand%20Indonesia!5e0!3m2!1sen!2sid!4v1709456000000!5m2!1sen!2sid" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0" 
+                            allowFullScreen="" 
+                            loading="lazy" 
+                            referrerPolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-panel" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50">
+        <div class="flex flex-col h-full">
+            <div class="p-6 flex justify-between items-center border-b border-neutral-100">
+                <h3 class="font-serif text-xl font-bold">Keranjang Belanja</h3>
+                <button onclick="toggleCart()" class="text-neutral-400 hover:text-black">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-grow p-6 overflow-y-auto no-scrollbar space-y-6">
+                <div class="text-center text-neutral-500 py-10">
+                    Keranjang Anda masih kosong.
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-neutral-100">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-neutral-600 font-medium">Subtotal</span>
+                    <span id="cart-subtotal" class="text-lg font-bold">Rp 0</span>
+                </div>
+                <p class="text-xs text-neutral-500 mb-6">Pengiriman dan pajak dihitung saat checkout.</p>
+                <button onclick="checkoutViaWA()" class="w-full bg-black text-white py-3 text-xs uppercase tracking-widest font-bold hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Checkout via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="toggleCart()"></div>
+
+
+    <footer class="bg-black text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+                <h3 class="font-serif text-2xl mb-6">DPCK Jewelry</h3>
+                <p class="text-neutral-400 text-sm leading-relaxed max-w-xs">
+                    Menghadirkan keanggunan abadi melalui koleksi kalung yang dirancang dengan detail sempurna.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest mb-6 text-neutral-500">Tautan</h4>
+                <ul class="space-y-4 text-sm text-neutral-300">
+                    <li><button onclick="switchPage('home')" class="hover:text-white transition-colors">Beranda</button></li>
+                    <li><button onclick="switchPage('catalog')" class="hover:text-white transition-colors">Katalog Produk</button></li>
+                    <li><button onclick="switchPage('contact')" class="hover:text-white transition-colors">Lokasi & Kontak</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest mb-6 text-neutral-500">Hubungi Kami</h4>
+                <div class="space-y-2 text-sm text-neutral-400">
+                   <p class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> +62 812 3456 7890</p>
+                   <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> order@dpckjewelry.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-neutral-800 text-center text-xs text-neutral-600 uppercase tracking-wider">
+            © 2024 DPCK Jewelry. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA PRODUK LENGKAP ---
+        const products = [
+            { 
+                type: 'KL001', model: 'Kalung Nama', image: 'https://imagizer.imageshack.com/img924/2015/SIQThK.png',
+                variants: [ { size: '40 cm', stock: 10, price: 178500 }, { size: '45 cm', stock: 15, price: 189000 }, { size: '50 cm', stock: 8, price: 199500 } ]
+            },
+            { 
+                type: 'KL002', model: 'Kalung Rantai', image: 'https://imagizer.imageshack.com/img922/1762/zaFW4n.png',
+                variants: [ { size: '45 cm', stock: 12, price: 252000 }, { size: '50 cm', stock: 15, price: 262500 }, { size: '60 cm', stock: 9, price: 273000 } ]
+            },
+            { 
+                type: 'KL003', model: 'Kalung Ring', image: 'https://imagizer.imageshack.com/img922/9186/5zbKkT.png', 
+                variants: [ { size: '40 cm', stock: 20, price: 157500 }, { size: '42 cm', stock: 18, price: 168000 }, { size: '45 cm', stock: 14, price: 178500 } ]
+            },
+            { 
+                type: 'KL004', model: 'Kalung Rantai', image: 'https://imagizer.imageshack.com/img924/8965/Cuxmke.png',
+                variants: [ { size: '38 cm', stock: 25, price: 105000 }, { size: '40 cm', stock: 22, price: 115500 }, { size: '45 cm', stock: 15, price: 126000 } ]
+            },
+            { 
+                type: 'KL005', model: 'Kalung Manik Etnik', image: 'https://imagizer.imageshack.com/img922/3892/IhoEfA.png',
+                variants: [ { size: '50 cm', stock: 18, price: 136500 }, { size: '60 cm', stock: 24, price: 147000 }, { size: '70 cm', stock: 15, price: 157500 } ]
+            },
+            { 
+                type: 'KL006', model: 'Kalung Perak Geometris', image: 'https://imagizer.imageshack.com/img922/7546/WePeJq.png',
+                variants: [ { size: '40 cm', stock: 10, price: 75046 }, { size: '45 cm', stock: 14, price: 88656 }, { size: '50 cm', stock: 9, price: 102266 } ]
+            },
+            { 
+                type: 'KL007', model: 'Kalung Batu Alam', image: 'https://imagizer.imageshack.com/img922/9441/ITCOsf.png',
+                variants: [ { size: '45 cm', stock: 8, price: 115876 }, { size: '55 cm', stock: 12, price: 129486 }, { size: '60 cm', stock: 7, price: 143096 } ]
+            },
+            { 
+                type: 'KL008', model: 'Kalung Inisial Custom', image: 'https://imagizer.imageshack.com/img924/8366/PCXvZi.png',
+                variants: [ { size: '40 cm', stock: 30, price: 156706 }, { size: '45 cm', stock: 25, price: 170314 }, { size: '50 cm', stock: 20, price: 183924 } ]
+            },
+            { 
+                type: 'KL009', model: 'Kalung Lapis Emas Mawar', image: 'https://imagizer.imageshack.com/img923/2773/fAHkfK.png',
+                variants: [ { size: '45 cm', stock: 7, price: 197534 }, { size: '50 cm', stock: 10, price: 211145 }, { size: '55 cm', stock: 6, price: 224755 } ]
+            },
+            { 
+                type: 'KL010', model: 'Kalung Kerang Pantai', image: 'https://imagizer.imageshack.com/img922/2966/EKBSCE.png',
+                variants: [ { size: '38 cm', stock: 22, price: 238365 }, { size: '40 cm', stock: 28, price: 251975 }, { size: '42 cm', stock: 20, price: 265583 } ]
+            },
+            { 
+                type: 'KL011', model: 'Kalung Rantai Figaro', image: 'https://imagizer.imageshack.com/img923/3704/63V91R.png',
+                variants: [ { size: '50 cm', stock: 10, price: 279193 }, { size: '55 cm', stock: 11, price: 292803 }, { size: '60 cm', stock: 8, price: 306413 } ]
+            },
+            { 
+                type: 'KL012', model: 'Kalung Liontin Opal', image: 'https://imagizer.imageshack.com/img923/129/FjDN2e.png',
+                variants: [ { size: '40 cm', stock: 7, price: 320023 }, { size: '45 cm', stock: 5, price: 333633 }, { size: '50 cm', stock: 4, price: 347243 } ]
+            },
+            { 
+                type: 'KL013', model: 'Kalung Tali Kulit', image: 'https://imagizer.imageshack.com/img923/6139/mDr6K8.png',
+                variants: [ { size: '40 cm', stock: 30, price: 360854 }, { size: '45 cm', stock: 35, price: 374462 }, { size: '50 cm', stock: 25, price: 388072 } ]
+            },
+            { 
+                type: 'KL014', model: 'Kalung Kupu-kupu Elegan', image: 'https://imagizer.imageshack.com/img924/3426/R3OA23.png',
+                variants: [ { size: '38 cm', stock: 12, price: 401682 }, { size: '40 cm', stock: 14, price: 415292 }, { size: '42 cm', stock: 10, price: 428902 } ]
+            },
+            { 
+                type: 'KL015', model: 'Kalung Bulan Sabit', image: 'https://imagizer.imageshack.com/img922/432/jkETFR.png',
+                variants: [ { size: '40 cm', stock: 15, price: 442512 }, { size: '45 cm', stock: 19, price: 456122 }, { size: '50 cm', stock: 12, price: 469730 } ]
+            },
+            { 
+                type: 'KL016', model: 'Kalung Pesta Berlian Imitasi', image: 'https://imagizer.imageshack.com/img922/1039/AeqYTn.png',
+                variants: [ { size: '40 cm', stock: 8, price: 483340 }, { size: '45 cm', stock: 6, price: 496950 }, { size: '50 cm', stock: 5, price: 510560 } ]
+            },
+            { 
+                type: 'KL017', model: 'Kalung Kayu Etnik', image: 'https://imagizer.imageshack.com/img923/3974/m9UhJP.png',
+                variants: [ { size: '50 cm', stock: 30, price: 524171 }, { size: '60 cm', stock: 40, price: 537781 }, { size: '70 cm', stock: 25, price: 551391 } ]
+            },
+            { 
+                type: 'KL018', model: 'Kalung Hati Terbuka', image: 'https://imagizer.imageshack.com/img922/9916/ItoHp8.png',
+                variants: [ { size: '40 cm', stock: 25, price: 565001 }, { size: '45 cm', stock: 21, price: 578609 }, { size: '50 cm', stock: 18, price: 592219 } ]
+            },
+            { 
+                type: 'KL019', model: 'Kalung Titanium Pria', image: 'https://imagizer.imageshack.com/img923/6509/zRK2rH.png',
+                variants: [ { size: '50 cm', stock: 12, price: 605829 }, { size: '60 cm', stock: 9, price: 619439 }, { size: '70 cm', stock: 7, price: 633049 } ]
+            },
+            { 
+                type: 'KL020', model: 'Kalung Mutiara Air Tawar', image: 'https://imagizer.imageshack.com/img922/2407/IUbxFr.png',
+                variants: [ { size: '45 cm', stock: 6, price: 646659 }, { size: '50 cm', stock: 4, price: 660269 }, { size: '55 cm', stock: 3, price: 673879 } ]
+            },
+            { 
+                type: 'KL021', model: 'Kalung Layer Tiga Lapis', image: 'https://imagizer.imageshack.com/img924/7571/iiOj3A.png',
+                variants: [ { size: '38/42/45 cm', stock: 15, price: 687487 }, { size: '40/45/50 cm', stock: 13, price: 701098 }, { size: '42/48/55 cm', stock: 10, price: 714708 } ]
+            },
+            { 
+                type: 'KL022', model: 'Kalung Zodiak', image: 'https://imagizer.imageshack.com/img922/8254/EEoCGY.png',
+                variants: [ { size: '40 cm', stock: 25, price: 728318 }, { size: '45 cm', stock: 28, price: 741928 }, { size: '50 cm', stock: 20, price: 755538 } ]
+            },
+            { 
+                type: 'KL023', model: 'Kalung Liontin Kunci', image: 'https://imagizer.imageshack.com/img923/8118/vwT7Cm.png',
+                variants: [ { size: '45 cm', stock: 20, price: 769148 }, { size: '50 cm', stock: 17, price: 782756 }, { size: '55 cm', stock: 15, price: 796366 } ]
+            },
+            { 
+                type: 'KL024', model: 'Kalung Rantai Boxy', image: 'https://imagizer.imageshack.com/img923/3704/63V91R.png',
+                variants: [ { size: '50 cm', stock: 18, price: 809976 }, { size: '55 cm', stock: 16, price: 823586 }, { size: '60 cm', stock: 12, price: 837196 } ]
+            },
+        ];
+
+        // --- HELPER FUNCTIONS ---
+        const formatRupiah = (num) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+        };
+
+        const getImageForModel = (modelName) => {
+            const name = modelName.toLowerCase();
+            // Fallback images if product image is not provided
+            if (name.includes('kunci')) return 'https://images.unsplash.com/photo-1601121141461-9d660d601825?q=80&w=500&auto=format&fit=crop';
+            // ... add other fallbacks here if needed ...
+            return 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=500&auto=format&fit=crop';
+        };
+
+        // --- CART LOGIC ---
+        let cart = [];
+
+        function toggleCart() {
+            const panel = document.getElementById('cart-panel');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = panel.classList.contains('translate-x-0');
+
+            if (isOpen) {
+                panel.classList.remove('translate-x-0');
+                panel.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = ''; // Re-enable scrolling
+            } else {
+                panel.classList.remove('translate-x-full');
+                panel.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Disable scrolling
+            }
+        }
+
+        function addToCart(model, type, cardId, image) {
+            const card = document.getElementById(cardId);
+            const size = card.querySelector('.selected-size').value;
+            const price = parseInt(card.querySelector('.selected-price').value);
+            
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.model === model && item.size === size);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    model: model,
+                    type: type,
+                    size: size,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            renderCart();
+            toggleCart(); // Open the cart after adding
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCountBadge = document.getElementById('cart-count');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+
+            // Update Cart Count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountBadge.innerText = totalItems;
+            cartCountBadge.classList.toggle('hidden', totalItems === 0);
+
+            // Update Subtotal
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartSubtotal.innerText = formatRupiah(subtotal);
+
+            // Render Items
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="text-center text-neutral-500 py-10">Keranjang Anda masih kosong.</div>';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="flex gap-4">
+                    <div class="w-20 h-20 bg-neutral-100 flex-shrink-0">
+                        <img src="${item.image}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-serif text-sm font-bold text-neutral-900 leading-tight">${item.model}</h4>
+                            <p class="text-xs text-neutral-500">Kode: ${item.type} | Ukuran: ${item.size}</p>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <p class="text-sm font-medium">${formatRupiah(item.price)} x ${item.quantity}</p>
+                            <button onclick="removeFromCart(${index})" class="text-neutral-400 hover:text-red-500 transition-colors text-xs uppercase tracking-widest font-bold flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function checkoutViaWA() {
+            if (cart.length === 0) return;
+
+            const phoneNumber = "081273377338";
+            let message = "Halo DPCK Jewelry, saya ingin memesan:\n\n";
+            
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.model} (Kode: ${item.type}, Ukuran: ${item.size}) - ${item.quantity} pcs @ ${formatRupiah(item.price)}\n`;
+            });
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\nTotal Subtotal: ${formatRupiah(subtotal)}\n\nMohon info total harga termasuk ongkir. Terima kasih.`;
+
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+
+        // --- CORE LOGIC ---
+        
+        // 1. Navigation Logic
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('font-bold', 'text-black');
+                el.classList.add('text-neutral-500');
+            });
+            if(document.getElementById('nav-' + pageId)) {
+                const nav = document.getElementById('nav-' + pageId);
+                nav.classList.remove('text-neutral-500');
+                nav.classList.add('font-bold', 'text-black');
+            }
+
+            window.scrollTo(0,0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 2. Render Products
+        function renderProducts(filterText = '') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = ''; // Clear existing
+
+            let filtered = products.filter(p => 
+                p.model.toLowerCase().includes(filterText.toLowerCase()) || 
+                p.type.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            document.getElementById('product-count').innerText = `Menampilkan ${filtered.length} Model`;
+
+            filtered.forEach((product, index) => {
+                const cardId = `product-${index}`;
+                const defaultVar = product.variants[0];
+                const displayImage = product.image ? product.image : getImageForModel(product.model);
+
+                const cardHTML = `
+                <div class="group flex flex-col h-full bg-white" id="${cardId}">
+                    <div class="relative aspect-square overflow-hidden bg-neutral-100 mb-4">
+                        <img src="${displayImage}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        ${defaultVar.stock < 10 ? '<div class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-1 tracking-widest uppercase">Limited</div>' : ''}
+                    </div>
+
+                    <div class="flex flex-col flex-grow">
+                        <h3 class="font-serif text-lg leading-tight text-neutral-900 mb-1">${product.model}</h3>
+                        <p class="text-xs text-neutral-400 mb-3">${product.type}</p>
+                        
+                        <p class="font-medium text-lg text-neutral-900 mb-4 price-display">
+                            ${formatRupiah(defaultVar.price)}
+                        </p>
+
+                        <div class="mb-6">
+                            <label class="text-[10px] uppercase tracking-widest text-neutral-500 mb-2 block font-bold">Pilih Ukuran</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.variants.map((v, i) => `
+                                    <button onclick="selectVariant('${cardId}', ${i}, ${product.variants[i].price}, ${product.variants[i].stock}, '${product.variants[i].size}')" 
+                                            class="variant-btn px-3 py-1 text-xs border transition-all duration-200 ${i === 0 ? 'border-black bg-black text-white' : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'}">
+                                            ${v.size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-2 stock-display">Stok: ${defaultVar.stock} pcs</p>
+                        </div>
+
+                        <div class="mt-auto space-y-2">
+                            <button onclick="addToCart('${product.model}', '${product.type}', '${cardId}', '${displayImage}')" 
+                                    class="w-full bg-black text-white py-3 text-xs uppercase tracking-widest font-bold hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i> Tambah ke Keranjang
+                            </button>
+                            <button onclick="orderViaWA('${product.model}', '${product.type}', '${cardId}')" 
+                                    class="w-full bg-white border border-neutral-200 text-neutral-900 py-3 text-xs uppercase tracking-widest font-bold hover:bg-neutral-50 transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Tanya via WA
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" class="selected-size" value="${defaultVar.size}">
+                    <input type="hidden" class="selected-price" value="${defaultVar.price}">
+                </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+            
+            lucide.createIcons();
+        }
+
+        // 3. Select Variant Logic
+        function selectVariant(cardId, index, price, stock, size) {
+            const card = document.getElementById(cardId);
+            
+            // Update UI (Buttons)
+            const buttons = card.querySelectorAll('.variant-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.remove('border-neutral-200', 'text-neutral-600', 'hover:border-neutral-400');
+                    btn.classList.add('border-black', 'bg-black', 'text-white');
+                } else {
+                    btn.classList.add('border-neutral-200', 'text-neutral-600', 'hover:border-neutral-400');
+                    btn.classList.remove('border-black', 'bg-black', 'text-white');
+                }
+            });
+
+            // Update Price & Stock Text
+            card.querySelector('.price-display').innerText = formatRupiah(price);
+            card.querySelector('.stock-display').innerText = `Stok: ${stock} pcs`;
+
+            // Update Hidden State
+            card.querySelector('.selected-size').value = size;
+            card.querySelector('.selected-price').value = price;
+        }
+
+        // 4. Order Logic (Direct WA - optional now with cart)
+        function orderViaWA(model, type, cardId) {
+            const card = document.getElementById(cardId);
+            const size = card.querySelector('.selected-size').value;
+            const price = card.querySelector('.selected-price').value;
+            
+            const phoneNumber = "081273377338"; 
+            const message = `Halo DPCK Jewelry, saya ingin bertanya tentang:\n\nModel: ${model}\nKode: ${type}\nUkuran: ${size}\nHarga: ${formatRupiah(price)}`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function orderViaForm() {
+            window.open("https://docs.google.com/forms/d/e/1FAIpQLScF6BsH2VFbvXAghJYMMxnlwpbHzwxryUEt2gITORmqmZK3Fg/viewform?usp=dialog", '_blank');
+        }
+
+        // 5. Search Listener
+        document.getElementById('search-input').addEventListener('keyup', (e) => {
+            renderProducts(e.target.value);
+        });
+
+        // Initialize on Load
+        window.onload = function() {
+            renderProducts();
+            renderCart(); // Init cart UI
+            lucide.createIcons();
+        };
+
+    </script>
+</body>
+</html>
